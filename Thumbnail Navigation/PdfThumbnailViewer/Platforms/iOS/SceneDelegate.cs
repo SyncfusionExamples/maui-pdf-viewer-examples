@@ -3,6 +3,6 @@ using Foundation;
 namespace PdfThumbnailViewer;
 
 [Register("SceneDelegate")]
-public class SceneDelegate : MauiUIWindowSceneDelegate
+public class SceneDelegate : MauiUISceneDelegate
 {
 }

@@ -3,7 +3,7 @@ using Foundation;
 namespace SignatureDemo
 {
 	[Register("SceneDelegate")]
-	public class SceneDelegate : MauiUIWindowSceneDelegate
+	public class SceneDelegate : MauiUISceneDelegate
 	{
 	}
 }

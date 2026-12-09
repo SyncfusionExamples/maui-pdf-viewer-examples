@@ -3,7 +3,7 @@ using Foundation;
 namespace InvisbleSignatureDemo
 {
 	[Register("SceneDelegate")]
-	public class SceneDelegate : MauiUIWindowSceneDelegate
+	public class SceneDelegate : MauiUISceneDelegate
 	{
 	}
 }
