@@ -299,14 +299,10 @@ internal sealed class OrganizePagesToolbarCustomizer
     /// when the theme changes. The colors are set directly so that the app's implicit Button and
     /// Label styles do not override them.
     /// </summary>
-    static void BindThemeColor(View view, Action<Color> setColor, string lightColor, string darkColor)
+    static void BindThemeColor(View view, BindableProperty colorProperty)
     {
-        void Apply() => setColor(Color.FromArgb(Application.Current?.RequestedTheme == AppTheme.Dark ? darkColor : lightColor));
-
-        Apply();
-        view.Loaded += (s, e) => Apply();
-        if (Application.Current != null)
-            Application.Current.RequestedThemeChanged += (s, e) => Apply();
+        // The viewer's toolbar icon color resource follows the Syncfusion theme set in App.xaml.
+        view.SetDynamicResource(colorProperty, "SfPdfViewerToolbarIconColor");
     }
 
     Button CreateIconButton(string glyph, string automationId, EventHandler clicked)
@@ -324,7 +320,7 @@ internal sealed class OrganizePagesToolbarCustomizer
             VerticalOptions = LayoutOptions.Center,
             AutomationId = automationId
         };
-        BindThemeColor(button, value => button.TextColor = value, "#49454F", "#CAC4D0");
+        BindThemeColor(button, Button.TextColorProperty);
         button.Clicked += clicked;
         return button;
     }
@@ -342,7 +338,7 @@ internal sealed class OrganizePagesToolbarCustomizer
             VerticalOptions = LayoutOptions.Center,
             InputTransparent = true
         };
-        BindThemeColor(text, value => text.TextColor = value, "#49454F", "#CAC4D0");
+        BindThemeColor(text, Label.TextColorProperty);
 
         Grid action = new()
         {
