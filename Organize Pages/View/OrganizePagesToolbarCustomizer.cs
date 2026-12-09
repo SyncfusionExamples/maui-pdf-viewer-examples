@@ -294,6 +294,21 @@ internal sealed class OrganizePagesToolbarCustomizer
         }
     }
 
+    /// <summary>
+    /// Applies the built-in toolbar icon color for the current app theme and keeps it in sync
+    /// when the theme changes. The colors are set directly so that the app's implicit Button and
+    /// Label styles do not override them.
+    /// </summary>
+    static void BindThemeColor(View view, Action<Color> setColor, string lightColor, string darkColor)
+    {
+        void Apply() => setColor(Color.FromArgb(Application.Current?.RequestedTheme == AppTheme.Dark ? darkColor : lightColor));
+
+        Apply();
+        view.Loaded += (s, e) => Apply();
+        if (Application.Current != null)
+            Application.Current.RequestedThemeChanged += (s, e) => Apply();
+    }
+
     Button CreateIconButton(string glyph, string automationId, EventHandler clicked)
     {
         Button button = new()
@@ -309,7 +324,7 @@ internal sealed class OrganizePagesToolbarCustomizer
             VerticalOptions = LayoutOptions.Center,
             AutomationId = automationId
         };
-        button.SetAppThemeColor(Button.TextColorProperty, Color.FromArgb("#49454F"), Color.FromArgb("#CAC4D0"));
+        BindThemeColor(button, value => button.TextColor = value, "#49454F", "#CAC4D0");
         button.Clicked += clicked;
         return button;
     }
@@ -327,7 +342,7 @@ internal sealed class OrganizePagesToolbarCustomizer
             VerticalOptions = LayoutOptions.Center,
             InputTransparent = true
         };
-        text.SetAppThemeColor(Label.TextColorProperty, Color.FromArgb("#1C1B1F"), Color.FromArgb("#E6E1E5"));
+        BindThemeColor(text, value => text.TextColor = value, "#49454F", "#CAC4D0");
 
         Grid action = new()
         {
