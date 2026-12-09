@@ -106,12 +106,13 @@ internal sealed class OrganizePagesToolbarCustomizer
             saveAsButton.Clicked += OnSaveAsClicked;
             footerToolbar.Items.Add(new PdfToolbarItem(saveAsButton, "Save As"));
         }
+        TryPlaceDesktopImportAction(0);
     }
 
     void OnPdfViewerPropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
     {
         if (e.PropertyName == nameof(PdfViewerControl.IsPageOrganizerVisible) && pdfViewer.IsPageOrganizerVisible)
-            TryPlaceDesktopImportAction(attempt: 0);
+            TryPlaceDesktopImportAction(attempt: 1);
     }
 
     /// <summary>
